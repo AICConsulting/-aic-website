@@ -1,0 +1,120 @@
+<section class="featured-products section-padding" id="section-{{ section.id }}">
+  <div class="container">
+
+    <div class="section-header section-header--split">
+      <div class="section-header__left">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="section-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <div class="section-header__right">
+          <a href="{{ section.settings.button_link | default: routes.collections_url }}" class="btn-text-link">
+            {{ section.settings.button_label }}
+            <svg class="icon" width="16" height="12" viewBox="0 0 16 12" fill="none">
+              <path d="M0 6h14M10 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- assign featured_collection = collections[section.settings.collection] -%}
+    {%- if featured_collection != blank -%}
+      <div class="products-grid products-grid--4">
+        {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
+          {%- render 'product-card', product: product -%}
+        {%- endfor -%}
+      </div>
+    {%- elsif section.blocks.size > 0 -%}
+      <div class="products-grid products-grid--4">
+        {%- for block in section.blocks -%}
+          {%- assign product = all_products[block.settings.product] -%}
+          {%- render 'product-card', product: product -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="products-grid products-grid--4">
+        {%- for i in (1..4) -%}
+          <div class="product-card product-card--placeholder">
+            <div class="product-card__media">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'product-card__placeholder-svg' }}
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">Sample Product {{ i }}</h3>
+              <p class="product-card__price">$29.00</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "class": "section-featured-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Bestsellers",
+      "label": "Eyebrow text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Customer Favorites",
+      "label": "Heading"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection to feature"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "View All Products",
+      "label": "View all button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "View all button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}

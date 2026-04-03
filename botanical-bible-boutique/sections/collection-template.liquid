@@ -1,0 +1,172 @@
+<div class="collection-page">
+
+  {%- comment -%} Collection Hero {%- endcomment -%}
+  <div class="collection-hero">
+    {%- if collection.image != blank -%}
+      <div class="collection-hero__media">
+        <img
+          src="{{ collection.image | image_url: width: 2000 }}"
+          alt="{{ collection.image.alt | default: collection.title }}"
+          class="collection-hero__image"
+          loading="eager"
+          width="2000"
+          height="600"
+        >
+        <div class="collection-hero__overlay"></div>
+      </div>
+    {%- endif -%}
+    <div class="collection-hero__content">
+      <p class="section-eyebrow">Collection</p>
+      <h1 class="collection-hero__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-hero__desc">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="container">
+
+    {%- comment -%} Toolbar {%- endcomment -%}
+    <div class="collection-toolbar">
+      <div class="collection-toolbar__count">
+        <span>{{ collection.products_count }} Products</span>
+      </div>
+      <div class="collection-toolbar__filters">
+        {%- comment -%} Filter toggle for mobile {%- endcomment -%}
+        <button class="collection-toolbar__filter-toggle btn btn--outline btn--small" id="filter-toggle">
+          <svg width="18" height="16" viewBox="0 0 18 16" fill="none">
+            <path d="M1 1h16M4 8h10M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Filter & Sort
+        </button>
+      </div>
+      <div class="collection-toolbar__sort">
+        <label for="sort-by" class="visually-hidden">Sort by</label>
+        <select id="sort-by" name="sort_by" class="collection-toolbar__sort-select" onchange="window.location.href=this.value">
+          {%- assign sort_options = collection.sort_options -%}
+          {%- for option in sort_options -%}
+            <option value="{{ collection.url }}?sort_by={{ option.value }}"{% if collection.sort_by == option.value %} selected{% endif %}>
+              {{ option.name }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+
+    <div class="collection-layout">
+
+      {%- comment -%} Sidebar Filters {%- endcomment -%}
+      <aside class="collection-sidebar" id="collection-filters">
+        {%- if collection.filters != empty -%}
+          <div class="collection-sidebar__inner">
+            <h2 class="collection-sidebar__title">Filter</h2>
+            {%- for filter in collection.filters -%}
+              <div class="filter-group">
+                <button class="filter-group__toggle" aria-expanded="true">
+                  {{ filter.label }}
+                  <svg class="icon" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                    <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="filter-group__content">
+                  {%- case filter.type -%}
+                    {%- when 'list' -%}
+                      <ul class="filter-group__list list-unstyled">
+                        {%- for filter_value in filter.values -%}
+                          <li class="filter-group__item">
+                            <label class="filter-group__label">
+                              <input
+                                type="checkbox"
+                                name="{{ filter_value.param_name }}"
+                                value="{{ filter_value.value }}"
+                                class="filter-group__checkbox"
+                                {% if filter_value.active %}checked{% endif %}
+                                {% if filter_value.count == 0 and filter_value.active == false %}disabled{% endif %}
+                              >
+                              <span>{{ filter_value.label }}</span>
+                              <span class="filter-group__count">({{ filter_value.count }})</span>
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- when 'price_range' -%}
+                      <div class="filter-group__price-range">
+                        <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency }}" placeholder="{{ filter.range_min | money_without_currency }}" class="filter-group__price-input" min="0">
+                        <span>–</span>
+                        <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency }}" placeholder="{{ filter.range_max | money_without_currency }}" class="filter-group__price-input" min="0">
+                      </div>
+                  {%- endcase -%}
+                </div>
+              </div>
+            {%- endfor -%}
+            <button class="btn btn--primary btn--full filter-apply-btn">Apply Filters</button>
+          </div>
+        {%- endif -%}
+      </aside>
+
+      {%- comment -%} Product Grid {%- endcomment -%}
+      <div class="collection-products">
+        {%- paginate collection.products by 24 -%}
+          {%- if collection.products.size == 0 -%}
+            <div class="collection-empty">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                <path d="M32 8C32 8 16 18 16 32a16 16 0 0032 0C48 18 32 8 32 8z" stroke="currentColor" stroke-width="2"/>
+                <path d="M32 32v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <h2>No products found</h2>
+              <p>Try adjusting your filters or browse our full collection.</p>
+              <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">View All Products</a>
+            </div>
+          {%- else -%}
+            <div class="products-grid products-grid--3">
+              {%- for product in collection.products -%}
+                {%- render 'product-card', product: product -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Pagination {%- endcomment -%}
+          {%- if paginate.pages > 1 -%}
+            <nav class="pagination" role="navigation" aria-label="Pagination">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="pagination__btn btn btn--outline">
+                  <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                    <path d="M16 6H2M6 2L2 6l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  Previous
+                </a>
+              {%- endif -%}
+              <div class="pagination__pages">
+                {%- for part in paginate.parts -%}
+                  {%- if part.is_link -%}
+                    <a href="{{ part.url }}" class="pagination__page">{{ part.title }}</a>
+                  {%- elsif part.title == paginate.current_page -%}
+                    <span class="pagination__page pagination__page--current" aria-current="page">{{ part.title }}</span>
+                  {%- else -%}
+                    <span class="pagination__ellipsis">{{ part.title }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="pagination__btn btn btn--outline">
+                  Next
+                  <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                    <path d="M0 6h14M10 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+
+        {%- endpaginate -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": []
+}
+{% endschema %}

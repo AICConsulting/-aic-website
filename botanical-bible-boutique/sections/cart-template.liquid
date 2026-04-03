@@ -1,0 +1,154 @@
+<div class="cart-page">
+  <div class="container container--narrow">
+    <div class="cart-page__header">
+      <h1 class="cart-page__title">Your Cart</h1>
+      <span class="cart-page__count">({{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %})</span>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      {%- form 'cart', cart, class: 'cart-form' -%}
+        <div class="cart-page__layout">
+
+          {%- comment -%} Cart Items {%- endcomment -%}
+          <div class="cart-items">
+            {%- for item in cart.items -%}
+              <div class="cart-item" data-line="{{ forloop.index }}">
+                <div class="cart-item__media">
+                  <a href="{{ item.url }}">
+                    {%- if item.image != blank -%}
+                      <img
+                        src="{{ item.image | image_url: width: 200 }}"
+                        alt="{{ item.image.alt | default: item.title }}"
+                        class="cart-item__image"
+                        loading="lazy"
+                        width="200"
+                        height="250"
+                      >
+                    {%- endif -%}
+                  </a>
+                </div>
+                <div class="cart-item__details">
+                  <div class="cart-item__info">
+                    <p class="cart-item__vendor">{{ item.vendor }}</p>
+                    <h3 class="cart-item__title">
+                      <a href="{{ item.url }}">{{ item.product.title }}</a>
+                    </h3>
+                    {%- unless item.variant.title == 'Default Title' -%}
+                      <p class="cart-item__variant">{{ item.variant.title }}</p>
+                    {%- endunless -%}
+                    <div class="cart-item__price">
+                      {%- if item.original_line_price != item.final_line_price -%}
+                        <span class="cart-item__price-compare">{{ item.original_line_price | money }}</span>
+                        <span class="cart-item__price-sale">{{ item.final_line_price | money }}</span>
+                      {%- else -%}
+                        <span>{{ item.final_line_price | money }}</span>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                  <div class="cart-item__actions">
+                    <div class="cart-item__quantity">
+                      <button type="button" class="cart-item__qty-btn" data-action="decrease" data-line="{{ forloop.index }}" aria-label="Decrease quantity">
+                        <svg width="12" height="2" viewBox="0 0 12 2" fill="none"><path d="M1 1h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                      </button>
+                      <input
+                        type="number"
+                        name="updates[]"
+                        value="{{ item.quantity }}"
+                        min="0"
+                        class="cart-item__qty-input"
+                        data-line="{{ forloop.index }}"
+                        aria-label="Quantity for {{ item.title }}"
+                      >
+                      <button type="button" class="cart-item__qty-btn" data-action="increase" data-line="{{ forloop.index }}" aria-label="Increase quantity">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                      </button>
+                    </div>
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0" class="cart-item__remove" aria-label="Remove {{ item.title }}">
+                      Remove
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- comment -%} Cart Summary {%- endcomment -%}
+          <div class="cart-summary">
+            <div class="cart-summary__inner">
+              <h2 class="cart-summary__title">Order Summary</h2>
+
+              {%- if cart.cart_level_discount_applications.size > 0 -%}
+                <div class="cart-summary__discounts">
+                  {%- for discount in cart.cart_level_discount_applications -%}
+                    <div class="cart-summary__discount">
+                      <span>{{ discount.title }}</span>
+                      <span>-{{ discount.total_allocated_amount | money }}</span>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              <div class="cart-summary__subtotal">
+                <span>Subtotal</span>
+                <span>{{ cart.total_price | money }}</span>
+              </div>
+
+              <p class="cart-summary__shipping-note">
+                Shipping and taxes calculated at checkout.
+                {%- if cart.total_price < 7500 -%}
+                  Add {{ 7500 | minus: cart.total_price | money }} more for free shipping.
+                {%- else -%}
+                  <strong>You qualify for free shipping!</strong>
+                {%- endif -%}
+              </p>
+
+              <div class="cart-summary__note">
+                <label for="cart-note" class="cart-summary__note-label">Order note (optional)</label>
+                <textarea
+                  id="cart-note"
+                  name="note"
+                  class="cart-summary__note-input"
+                  placeholder="Special instructions for your order..."
+                  rows="3"
+                >{{ cart.note }}</textarea>
+              </div>
+
+              <button type="submit" name="checkout" class="btn btn--primary btn--full cart-summary__checkout">
+                Proceed to Checkout
+                <svg class="icon" width="16" height="12" viewBox="0 0 16 12" fill="none">
+                  <path d="M0 6h14M10 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <a href="{{ routes.all_products_collection_url }}" class="cart-summary__continue">
+                ← Continue Shopping
+              </a>
+            </div>
+          </div>
+
+        </div>
+      {%- endform -%}
+    {%- else -%}
+      <div class="cart-empty">
+        <div class="cart-empty__icon">
+          <svg width="80" height="72" viewBox="0 0 80 72" fill="none">
+            <path d="M4 4h10l9.72 30.39a6 6 0 005.7 4.07h28.08a6 6 0 005.7-4.07L76 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="65" r="5" fill="currentColor"/>
+            <circle cx="60" cy="65" r="5" fill="currentColor"/>
+          </svg>
+        </div>
+        <h2 class="cart-empty__title">Your cart is empty</h2>
+        <p class="cart-empty__text">It looks like your garden is waiting to be planted.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
+          Start Shopping
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

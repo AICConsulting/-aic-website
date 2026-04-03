@@ -1,0 +1,188 @@
+{
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "show_announcement": true,
+        "announcement_text": "Free shipping on orders over $75 • Use code BOTANICAL15 for 15% off your first order"
+      }
+    },
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "full_height": true,
+        "overlay_opacity": 30,
+        "content_position": "center-left",
+        "eyebrow": "Welcome to",
+        "heading": "The Botanical\nBible Boutique",
+        "subheading": "Rooted in nature. Guided by wisdom. Discover our curated collection of botanical wellness, rare plants & sacred living essentials.",
+        "button_label": "Shop the Collection",
+        "button_link": "/collections/all",
+        "button_label_2": "Our Story",
+        "button_link_2": "/pages/about",
+        "show_scroll_indicator": true
+      }
+    },
+    "featured_collections": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "title": "Botanical Wellness",
+            "subtitle": "Herbs, tinctures & teas"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "title": "Rare Plants",
+            "subtitle": "Curated living specimens"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "title": "Sacred Rituals",
+            "subtitle": "Crystals, smudges & more"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "title": "The Library",
+            "subtitle": "Books, guides & wisdom"
+          }
+        }
+      },
+      "block_order": ["collection_1", "collection_2", "collection_3", "collection_4"],
+      "settings": {
+        "eyebrow": "Explore",
+        "heading": "Shop by Category",
+        "subheading": "From healing herbs to sacred rituals — find your botanical path.",
+        "button_label": "View All Collections"
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "Bestsellers",
+        "heading": "Customer Favorites",
+        "products_to_show": 4,
+        "button_label": "View All Products",
+        "button_link": "/collections/all"
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {"number": "500+", "label": "Botanical Varieties"}
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {"number": "10K+", "label": "Happy Plant Parents"}
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {"number": "100%", "label": "Ethically Sourced"}
+        }
+      },
+      "block_order": ["stat_1", "stat_2", "stat_3"],
+      "settings": {
+        "eyebrow": "Our Story",
+        "heading": "Where Ancient Wisdom Meets Modern Wellness",
+        "button_label": "Learn Our Story",
+        "button_link": "/pages/about"
+      }
+    },
+    "image_text_ritual": {
+      "type": "image-with-text",
+      "settings": {
+        "flip_layout": true,
+        "eyebrow": "The Ritual",
+        "heading": "Build Your Daily Botanical Practice",
+        "text": "<p>Whether you're steeping a restorative herbal tea, tending to your rare plant collection, or creating a sacred space with botanically-infused candles and crystals — we have everything you need to ground yourself in the natural world.</p>",
+        "button_label": "Shop Wellness",
+        "button_link": "/collections/wellness",
+        "bg_color": "#f8f4ee"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "text": "I've been searching for a shop that truly understands botanical wellness. BBB is everything I hoped for — the quality, the curation, the vibe. I'm a customer for life.",
+            "author_name": "Maya R.",
+            "author_location": "Austin, TX",
+            "rating": 5
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "text": "Every order arrives like a gift to myself. The packaging is beautiful, the herbs are fresh, and the intention behind each product is palpable.",
+            "author_name": "Jade L.",
+            "author_location": "Brooklyn, NY",
+            "rating": 5
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "text": "The rare plant selection alone is worth it. I found varieties here I couldn't locate anywhere else, and each one arrived healthy and well-packaged.",
+            "author_name": "Priya S.",
+            "author_location": "San Francisco, CA",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "eyebrow": "Plant Parents Love Us",
+        "heading": "What Our Community Says"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "layout": "centered",
+        "bg_color": "#2d4a2d",
+        "eyebrow": "Join the Community",
+        "heading": "Root Yourself in Our World",
+        "subheading": "Subscribe for botanical wisdom, exclusive plant drops, wellness rituals, and 15% off your first order.",
+        "button_label": "Join the Garden",
+        "placeholder": "Enter your email address"
+      }
+    },
+    "instagram_feed": {
+      "type": "instagram-feed",
+      "blocks": {
+        "p1": {"type": "post", "settings": {}},
+        "p2": {"type": "post", "settings": {}},
+        "p3": {"type": "post", "settings": {}},
+        "p4": {"type": "post", "settings": {}},
+        "p5": {"type": "post", "settings": {}},
+        "p6": {"type": "post", "settings": {}}
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6"],
+      "settings": {
+        "heading": "Follow Our Journey",
+        "handle": "botanicalbibleboutique"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collections",
+    "featured_products",
+    "brand_story",
+    "image_text_ritual",
+    "testimonials",
+    "newsletter",
+    "instagram_feed"
+  ]
+}

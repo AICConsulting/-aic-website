@@ -1,0 +1,178 @@
+<section class="featured-collections section-padding" id="section-{{ section.id }}">
+  <div class="container">
+
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="section-header section-header--centered">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="section-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="section-subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="featured-collections__grid featured-collections__grid--{{ section.blocks.size }}">
+      {%- for block in section.blocks -%}
+        {%- assign collection = collections[block.settings.collection] -%}
+        <div class="collection-card" {{ block.shopify_attributes }}>
+          <a href="{{ collection.url | default: routes.collections_url }}" class="collection-card__link">
+            <div class="collection-card__media">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 800 }}"
+                  srcset="{{ block.settings.image | image_url: width: 400 }} 400w, {{ block.settings.image | image_url: width: 800 }} 800w"
+                  alt="{{ block.settings.image.alt | default: block.settings.title }}"
+                  class="collection-card__image"
+                  loading="lazy"
+                  width="800"
+                  height="1000"
+                >
+              {%- elsif collection != blank and collection.image != blank -%}
+                <img
+                  src="{{ collection.image | image_url: width: 800 }}"
+                  alt="{{ collection.title }}"
+                  class="collection-card__image"
+                  loading="lazy"
+                  width="800"
+                  height="1000"
+                >
+              {%- else -%}
+                <div class="collection-card__placeholder">
+                  {{ 'collection-1' | placeholder_svg_tag: 'collection-card__placeholder-svg' }}
+                </div>
+              {%- endif -%}
+              <div class="collection-card__overlay"></div>
+            </div>
+            <div class="collection-card__content">
+              <h3 class="collection-card__title">
+                {{ block.settings.title | default: collection.title | default: 'Collection' }}
+              </h3>
+              {%- if block.settings.subtitle != blank -%}
+                <p class="collection-card__subtitle">{{ block.settings.subtitle }}</p>
+              {%- endif -%}
+              <span class="collection-card__cta">
+                Shop Now
+                <svg class="icon" width="16" height="12" viewBox="0 0 16 12" fill="none">
+                  <path d="M0 6h14M10 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="section-footer-cta">
+        <a href="{{ section.settings.button_link | default: routes.collections_url }}" class="btn btn--secondary">
+          {{ section.settings.button_label }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collections",
+  "class": "section-featured-collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Explore",
+      "label": "Eyebrow text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Shop by Category",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "default": "From healing herbs to sacred rituals — find your botanical path.",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "View all button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "View all button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Override title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collections",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Botanical Wellness",
+            "subtitle": "Herbs, tinctures & teas"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Rare Plants",
+            "subtitle": "Curated living specimens"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Sacred Rituals",
+            "subtitle": "Crystals, smudges & more"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "The Botanical Library",
+            "subtitle": "Books, guides & wisdom"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

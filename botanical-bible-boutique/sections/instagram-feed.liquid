@@ -1,0 +1,101 @@
+<section class="instagram-feed section-padding" id="section-{{ section.id }}">
+  <div class="container">
+    <div class="section-header section-header--centered">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.handle != blank -%}
+        <a href="https://instagram.com/{{ section.settings.handle }}" class="instagram-feed__handle" target="_blank" rel="noopener">
+          @{{ section.settings.handle }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="instagram-feed__grid">
+      {%- for block in section.blocks -%}
+        <a
+          href="{{ block.settings.url | default: '#' }}"
+          class="instagram-feed__item"
+          target="_blank"
+          rel="noopener"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 500 }}"
+              alt="{{ block.settings.image.alt | default: 'Instagram post' }}"
+              class="instagram-feed__image"
+              loading="lazy"
+              width="500"
+              height="500"
+            >
+          {%- else -%}
+            <div class="instagram-feed__placeholder">
+              {{ 'image' | placeholder_svg_tag: 'instagram-feed__placeholder-svg' }}
+            </div>
+          {%- endif -%}
+          <div class="instagram-feed__overlay">
+            <svg class="instagram-feed__icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="5" stroke="white" stroke-width="1.5"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="white"/>
+            </svg>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Instagram Feed",
+  "class": "section-instagram-feed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Follow Our Journey",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "default": "botanicalbibleboutique",
+      "label": "Instagram handle (without @)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Instagram Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Post image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Post URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram Feed",
+      "blocks": [
+        {"type": "post"},
+        {"type": "post"},
+        {"type": "post"},
+        {"type": "post"},
+        {"type": "post"},
+        {"type": "post"}
+      ]
+    }
+  ]
+}
+{% endschema %}

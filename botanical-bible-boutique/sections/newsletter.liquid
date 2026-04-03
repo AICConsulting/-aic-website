@@ -1,0 +1,141 @@
+<section class="newsletter section-padding" id="section-{{ section.id }}"
+  style="background-color: {{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="newsletter__inner newsletter__inner--{{ section.settings.layout }}">
+
+      {%- if section.settings.image != blank and section.settings.layout == 'split' -%}
+        <div class="newsletter__media">
+          <img
+            src="{{ section.settings.image | image_url: width: 700 }}"
+            alt=""
+            class="newsletter__image"
+            loading="lazy"
+            width="700"
+            height="700"
+          >
+        </div>
+      {%- endif -%}
+
+      <div class="newsletter__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="newsletter__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="newsletter__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+
+        {%- form 'customer', id: 'newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="newsletter__form">
+            <div class="newsletter__input-wrapper">
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                name="contact[email]"
+                class="newsletter__input"
+                placeholder="{{ section.settings.placeholder | default: 'Your email address' }}"
+                required
+                autocomplete="email"
+                aria-required="true"
+              >
+              <button type="submit" class="newsletter__submit btn btn--primary">
+                {{ section.settings.button_label | default: 'Subscribe' }}
+              </button>
+            </div>
+            {%- if form.posted_successfully? -%}
+              <p class="newsletter__success" role="status">
+                {{ section.settings.success_message | default: "Thank you for subscribing! A little botanical magic is coming your way." }}
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endform -%}
+
+        {%- if section.settings.disclaimer != blank -%}
+          <p class="newsletter__disclaimer">{{ section.settings.disclaimer }}</p>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {"value": "centered", "label": "Centered"},
+        {"value": "split", "label": "Split with image"}
+      ],
+      "default": "centered",
+      "label": "Layout"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (split layout)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#f5f0e8",
+      "label": "Background color"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Join the Community",
+      "label": "Eyebrow text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Root Yourself in Our World",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "default": "Subscribe for botanical wisdom, exclusive plant drops, wellness rituals, and 15% off your first order.",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "default": "Enter your email address",
+      "label": "Input placeholder"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Join the Garden",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "default": "Welcome to the garden! Check your inbox for your welcome gift.",
+      "label": "Success message"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "default": "By subscribing you agree to our Privacy Policy. Unsubscribe anytime.",
+      "label": "Disclaimer text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

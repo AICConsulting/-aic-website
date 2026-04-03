@@ -1,0 +1,168 @@
+<section class="brand-story section-padding{% if section.settings.flip_layout %} brand-story--flipped{% endif %}" id="section-{{ section.id }}">
+  <div class="container">
+    <div class="brand-story__grid">
+
+      <div class="brand-story__media">
+        {%- if section.settings.image != blank -%}
+          <div class="brand-story__image-wrapper">
+            <img
+              src="{{ section.settings.image | image_url: width: 900 }}"
+              srcset="{{ section.settings.image | image_url: width: 500 }} 500w, {{ section.settings.image | image_url: width: 900 }} 900w"
+              alt="{{ section.settings.image.alt | default: section.settings.heading }}"
+              class="brand-story__image"
+              loading="lazy"
+              width="900"
+              height="1100"
+            >
+          </div>
+        {%- else -%}
+          <div class="brand-story__image-wrapper">
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'brand-story__placeholder' }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.image_accent != blank -%}
+          <div class="brand-story__image-accent">
+            <img
+              src="{{ section.settings.image_accent | image_url: width: 400 }}"
+              alt=""
+              loading="lazy"
+              width="400"
+              height="400"
+            >
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="brand-story__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="brand-story__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="brand-story__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.signature != blank -%}
+          <p class="brand-story__signature">{{ section.settings.signature }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link }}" class="btn btn--primary">
+            {{ section.settings.button_label }}
+          </a>
+        {%- endif -%}
+        <div class="brand-story__stats">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'stat' -%}
+              <div class="brand-story__stat" {{ block.shopify_attributes }}>
+                <span class="brand-story__stat-number">{{ block.settings.number }}</span>
+                <span class="brand-story__stat-label">{{ block.settings.label }}</span>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Story",
+  "class": "section-brand-story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Main image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_accent",
+      "label": "Accent image (overlapping)"
+    },
+    {
+      "type": "checkbox",
+      "id": "flip_layout",
+      "default": false,
+      "label": "Flip layout (image right)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Our Story",
+      "label": "Eyebrow text"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "default": "Where Ancient Wisdom Meets Modern Wellness",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>The Botanical Bible Boutique was born from a deep reverence for the natural world and a desire to reconnect people with the healing wisdom of plants. We believe every leaf, root, and flower holds a story — and we're here to help you discover it.</p><p>From rare botanical specimens to curated wellness rituals, everything in our collection is chosen with intention, sourced ethically, and offered to you with love.</p>",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "default": "— The Founders, Botanical Bible Boutique",
+      "label": "Signature / quote attribution"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Learn Our Story",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "default": "500+",
+          "label": "Number"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Botanical Varieties",
+          "label": "Label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Story",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {"number": "500+", "label": "Botanical Varieties"}
+        },
+        {
+          "type": "stat",
+          "settings": {"number": "10K+", "label": "Happy Plant Parents"}
+        },
+        {
+          "type": "stat",
+          "settings": {"number": "100%", "label": "Ethically Sourced"}
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

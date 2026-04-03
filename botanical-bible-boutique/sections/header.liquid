@@ -1,0 +1,214 @@
+<header class="header{% if section.settings.sticky_header %} header--sticky{% endif %}" id="shopify-section-header">
+  <div class="header__wrapper">
+
+    {%- comment -%} Mobile Menu Toggle {%- endcomment -%}
+    <button class="header__menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span class="header__menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    {%- comment -%} Logo {%- endcomment -%}
+    <div class="header__logo">
+      <a href="{{ routes.root_url }}" class="header__logo-link">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | image_url: width: 300 }}"
+            alt="{{ section.settings.logo.alt | default: shop.name }}"
+            class="header__logo-image"
+            width="{{ section.settings.logo_width }}"
+            height="auto"
+            loading="eager"
+          >
+        {%- else -%}
+          <span class="header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- comment -%} Desktop Navigation {%- endcomment -%}
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+      <ul class="header__nav-list list-unstyled" role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li class="header__nav-item{% if link.links != empty %} header__nav-item--has-dropdown{% endif %}">
+            <a
+              href="{{ link.url }}"
+              class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
+              {% if link.links != empty %}aria-expanded="false" aria-haspopup="true"{% endif %}
+            >
+              {{ link.title }}
+              {%- if link.links != empty -%}
+                <svg class="icon icon-chevron" aria-hidden="true" width="10" height="6" viewBox="0 0 10 6">
+                  <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- endif -%}
+            </a>
+            {%- if link.links != empty -%}
+              <ul class="header__dropdown list-unstyled" role="list">
+                {%- for child_link in link.links -%}
+                  <li class="header__dropdown-item">
+                    <a
+                      href="{{ child_link.url }}"
+                      class="header__dropdown-link{% if child_link.active %} header__dropdown-link--active{% endif %}"
+                    >
+                      {{ child_link.title }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    {%- comment -%} Header Actions {%- endcomment -%}
+    <div class="header__actions">
+      {%- comment -%} Search {%- endcomment -%}
+      <button class="header__action-btn header__search-toggle" aria-label="Search" aria-expanded="false">
+        <svg class="icon icon-search" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      {%- comment -%} Account {%- endcomment -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="header__action-btn header__account-link"
+          aria-label="Account"
+        >
+          <svg class="icon icon-account" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2 19c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+      {%- endif -%}
+
+      {%- comment -%} Cart {%- endcomment -%}
+      <a href="{{ routes.cart_url }}" class="header__action-btn header__cart-link" aria-label="Cart ({{ cart.item_count }} items)">
+        <svg class="icon icon-cart" aria-hidden="true" width="22" height="20" viewBox="0 0 22 20" fill="none">
+          <path d="M1 1h3l2.68 8.39a2 2 0 001.9 1.36h7.72a2 2 0 001.9-1.36L21 4H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="17.5" r="1.5" fill="currentColor"/>
+          <circle cx="17" cy="17.5" r="1.5" fill="currentColor"/>
+        </svg>
+        {%- if cart.item_count > 0 -%}
+          <span class="header__cart-count">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+
+  {%- comment -%} Search Bar {%- endcomment -%}
+  <div class="header__search-bar" id="header-search" aria-hidden="true">
+    <div class="header__search-inner">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="header__search-form">
+        <label for="search-input" class="visually-hidden">Search</label>
+        <input
+          type="search"
+          id="search-input"
+          name="q"
+          class="header__search-input"
+          placeholder="Search for plants, books, wellness..."
+          autocomplete="off"
+        >
+        <button type="submit" class="header__search-submit" aria-label="Submit search">
+          <svg class="icon" width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <circle cx="8.5" cy="8.5" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+      <button class="header__search-close" aria-label="Close search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  {%- comment -%} Mobile Navigation {%- endcomment -%}
+  <nav class="mobile-nav" id="mobile-nav" aria-hidden="true" aria-label="Mobile navigation">
+    <div class="mobile-nav__header">
+      <span class="mobile-nav__title">Menu</span>
+      <button class="mobile-nav__close" aria-label="Close menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M1 1l14 14M15 1L1 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-nav__list list-unstyled" role="list">
+      {%- for link in section.settings.menu.links -%}
+        <li class="mobile-nav__item{% if link.links != empty %} mobile-nav__item--has-children{% endif %}">
+          <div class="mobile-nav__link-wrapper">
+            <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+            {%- if link.links != empty -%}
+              <button class="mobile-nav__expand" aria-expanded="false" aria-label="Expand {{ link.title }}">
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                  <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            {%- endif -%}
+          </div>
+          {%- if link.links != empty -%}
+            <ul class="mobile-nav__children list-unstyled" aria-hidden="true">
+              {%- for child_link in link.links -%}
+                <li><a href="{{ child_link.url }}" class="mobile-nav__child-link">{{ child_link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="mobile-nav__footer">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="mobile-nav__account-link">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M2 19c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          My Account
+        </a>
+      {%- endif -%}
+    </div>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "default": 200,
+      "unit": "px",
+      "label": "Logo width"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "default": true,
+      "label": "Sticky header"
+    }
+  ]
+}
+{% endschema %}

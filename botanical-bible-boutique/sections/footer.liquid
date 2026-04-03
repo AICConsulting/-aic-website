@@ -1,0 +1,246 @@
+<footer class="footer" role="contentinfo">
+
+  {%- comment -%} Footer Top - Brand Story Strip {%- endcomment -%}
+  {%- if section.settings.show_brand_strip -%}
+  <div class="footer__brand-strip">
+    <div class="footer__brand-strip-inner">
+      <div class="footer__brand-strip-item">
+        <svg class="footer__icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2C14 2 6 8 6 15a8 8 0 0016 0c0-7-8-13-8-13z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M14 15v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Ethically Sourced</span>
+      </div>
+      <div class="footer__brand-strip-divider" aria-hidden="true">✦</div>
+      <div class="footer__brand-strip-item">
+        <svg class="footer__icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9 14l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>100% Natural</span>
+      </div>
+      <div class="footer__brand-strip-divider" aria-hidden="true">✦</div>
+      <div class="footer__brand-strip-item">
+        <svg class="footer__icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 4l2.5 7.5H24l-6.5 4.5 2.5 7.5-6-4.5-6 4.5 2.5-7.5L4 11.5h7.5L14 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span>Botanist Approved</span>
+      </div>
+      <div class="footer__brand-strip-divider" aria-hidden="true">✦</div>
+      <div class="footer__brand-strip-item">
+        <svg class="footer__icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="4" y="4" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9 14l2.5 2.5L19 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Free Shipping $75+</span>
+      </div>
+    </div>
+  </div>
+  {%- endif -%}
+
+  {%- comment -%} Main Footer Content {%- endcomment -%}
+  <div class="footer__main">
+    <div class="footer__main-inner">
+
+      {%- comment -%} Brand Column {%- endcomment -%}
+      <div class="footer__col footer__col--brand">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | image_url: width: 200 }}"
+            alt="{{ shop.name }}"
+            class="footer__logo"
+            width="180"
+            height="auto"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="footer__brand-name">{{ shop.name }}</div>
+        {%- endif -%}
+        {%- if section.settings.brand_description != blank -%}
+          <p class="footer__brand-desc">{{ section.settings.brand_description }}</p>
+        {%- endif -%}
+        <div class="footer__social">
+          {%- if section.settings.instagram_url != blank -%}
+            <a href="{{ section.settings.instagram_url }}" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.tiktok_url != blank -%}
+            <a href="{{ section.settings.tiktok_url }}" class="footer__social-link" aria-label="TikTok" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 12a4 4 0 104 4V4a5 5 0 005 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.pinterest_url != blank -%}
+            <a href="{{ section.settings.pinterest_url }}" class="footer__social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 20c1-4 2.5-6 3-10a3 3 0 106-0c-1 3-2 4-1 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.facebook_url != blank -%}
+            <a href="{{ section.settings.facebook_url }}" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M15 8h-2a2 2 0 00-2 2v2H9v3h2v7h3v-7h2l1-3h-3v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Navigation Columns {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link_list' -%}
+          <div class="footer__col" {{ block.shopify_attributes }}>
+            <h3 class="footer__col-title">{{ block.settings.heading }}</h3>
+            <ul class="footer__nav-list list-unstyled">
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}" class="footer__nav-link">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- elsif block.type == 'text' -%}
+          <div class="footer__col" {{ block.shopify_attributes }}>
+            <h3 class="footer__col-title">{{ block.settings.heading }}</h3>
+            <div class="footer__text">{{ block.settings.content }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+  </div>
+
+  {%- comment -%} Footer Bottom {%- endcomment -%}
+  <div class="footer__bottom">
+    <div class="footer__bottom-inner">
+      <p class="footer__copyright">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+      <div class="footer__payment-icons">
+        {{ shop.enabled_payment_types | payment_type_svg_tag: class: 'footer__payment-icon' }}
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_brand_strip",
+      "default": true,
+      "label": "Show brand values strip"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "default": "Rooted in nature, guided by wisdom. Your destination for botanical wellness, rare plant finds, and mindful living.",
+      "label": "Brand description"
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "pinterest_url",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Link List",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Quick Links",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "default": "footer",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Contact",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "default": "<p>hello@botanicalbibleboutique.com</p>",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "Info",
+            "menu": "footer"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "heading": "Contact Us",
+            "content": "<p>hello@botanicalbibleboutique.com</p><p>Monday – Friday, 9am – 5pm EST</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

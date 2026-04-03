@@ -1,0 +1,92 @@
+{%- comment -%}
+  Renders a product card.
+  Usage: {% render 'product-card', product: product %}
+{%- endcomment -%}
+
+<div class="product-card" data-product-id="{{ product.id }}">
+  <div class="product-card__media-wrapper">
+    <a href="{{ product.url }}" class="product-card__media-link" aria-label="{{ product.title }}">
+      <div class="product-card__media">
+        {%- if product.featured_image != blank -%}
+          <img
+            src="{{ product.featured_image | image_url: width: 600 }}"
+            srcset="{{ product.featured_image | image_url: width: 350 }} 350w, {{ product.featured_image | image_url: width: 600 }} 600w"
+            alt="{{ product.featured_image.alt | default: product.title }}"
+            class="product-card__image product-card__image--primary"
+            loading="lazy"
+            width="600"
+            height="750"
+          >
+          {%- if product.images.size > 1 -%}
+            <img
+              src="{{ product.images[1] | image_url: width: 600 }}"
+              alt="{{ product.images[1].alt | default: product.title }}"
+              class="product-card__image product-card__image--secondary"
+              loading="lazy"
+              width="600"
+              height="750"
+            >
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+        {%- endif -%}
+      </div>
+    </a>
+
+    {%- comment -%} Badges {%- endcomment -%}
+    <div class="product-card__badges">
+      {%- if product.available == false -%}
+        <span class="badge badge--sold-out">Sold Out</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        {%- assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+        <span class="badge badge--sale">-{{ discount }}%</span>
+      {%- elsif product.tags contains 'new' -%}
+        <span class="badge badge--new">New</span>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Quick Add {%- endcomment -%}
+    {%- if product.available -%}
+      <div class="product-card__quick-add">
+        {%- if product.variants.size == 1 -%}
+          <button
+            class="product-card__quick-add-btn btn btn--primary btn--small"
+            data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+            data-product-url="{{ product.url }}"
+          >
+            <span>Add to Cart</span>
+            <svg class="icon" width="16" height="16" viewBox="0 0 22 20" fill="none">
+              <path d="M1 1h3l2.68 8.39a2 2 0 001.9 1.36h7.72a2 2 0 001.9-1.36L21 4H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="9" cy="17.5" r="1.5" fill="currentColor"/>
+              <circle cx="17" cy="17.5" r="1.5" fill="currentColor"/>
+            </svg>
+          </button>
+        {%- else -%}
+          <a href="{{ product.url }}" class="product-card__quick-add-btn btn btn--primary btn--small">
+            Choose Options
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="product-card__info">
+    {%- if product.vendor != blank -%}
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}" class="product-card__title-link">{{ product.title }}</a>
+    </h3>
+    <div class="product-card__price">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+        <span class="product-card__price-sale">{{ product.price | money }}</span>
+      {%- else -%}
+        <span class="product-card__price-regular">
+          {%- if product.price_varies -%}From {% endif -%}
+          {{ product.price | money }}
+        </span>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
