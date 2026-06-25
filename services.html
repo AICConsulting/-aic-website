@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Full detail on AIC's three offers: The Audit, The Build, and The Retainer. Program development, service design, and equity consulting grounded in the ACCESS Method." />
+  <meta name="theme-color" content="#0B1629" />
+  <title>Services — Access Infrastructure Consulting | AIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+
+
+  :root {
+    --navy: #0B1629;
+    --navy-mid: #152238;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F5F0E8;
+    --text-muted: #B8C8D8; /* lifted from #8A9BB0 → passes 4.6:1 on navy */
+    --border: rgba(201,168,76,0.2);
+    --focus-ring: #E8C97A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+    aria-hidden: true;
+  }
+
+  /* SKIP LINK — ADA required */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    z-index: 9999;
+    border-radius: 0 0 4px 4px;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 0; }
+
+  /* GLOBAL FOCUS STYLES — keyboard navigation */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* NAV */
+  body > nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11,22,41,0.95);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cream); font-weight: 300; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    padding: 0.25rem 0;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 0.65rem 1.5rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    font-weight: 500;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* Mobile menu button */
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-line {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 42%;
+    border-left: 1px solid var(--border);
+    pointer-events: none;
+  }
+  .hero-bg-line::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: -1px;
+    width: 60px; height: 1px;
+    background: var(--gold);
+    transform: translateY(-50%);
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease both 0.2s; opacity: 1;
+  }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    max-width: 700px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease both 0.4s; opacity: 1;
+  }
+  .hero-headline em { font-style: italic; color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease both 0.6s; opacity: 1;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease both 0.8s; opacity: 1;
+  }
+
+  .btn-primary {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--gold);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border: 1px solid rgba(201,168,76,0.5);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+    margin-top: 5rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s ease both 1s; opacity: 1;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; padding: 7rem 4rem; }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.9;
+    max-width: 540px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--navy-mid); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    margin-top: 4rem;
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .service-card:hover { background: rgba(201,168,76,0.04); }
+  .service-icon { width: 36px; height: 1px; background: var(--gold); margin-bottom: 1.5rem; }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .service-rate {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.75rem;
+  }
+
+  /* CLIENTS */
+  .clients-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .client-list {
+    margin-top: 2rem;
+    list-style: none;
+  }
+  .client-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--cream);
+    font-weight: 300;
+  }
+  .client-list li::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+    aria-hidden: true;
+  }
+  .client-visual {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .cv-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .cv-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--cream);
+  }
+  .cv-divider { width: 40px; height: 1px; background: var(--gold); }
+  .cv-bottom { font-size: 0.82rem; font-weight: 300; color: var(--text-muted); line-height: 1.7; }
+
+  /* PROCESS */
+  .process { background: var(--navy-mid); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.25);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .step-title {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+  .step-desc { font-size: 0.85rem; font-weight: 300; color: var(--text-muted); line-height: 1.8; }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .pricing-card {
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .pricing-card:hover { border-color: var(--gold); }
+  .pricing-card.featured { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .pricing-badge {
+    position: absolute;
+    top: -1px; right: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.3rem 0.8rem;
+    font-weight: 600;
+  }
+  .pricing-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .pricing-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .pricing-unit {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .pricing-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 2rem;
+  }
+  .pricing-features li {
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .pricing-features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    aria-hidden: true;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 7rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  .cta-section .section-title { margin: 0 auto 1rem; }
+  .cta-section .section-body { margin: 0 auto 2.5rem; text-align: center; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .footer-note { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  /* reveal managed by js-loaded */
+  .js-loaded .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  /* reveal managed below */
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    body > nav { padding: 1.2rem 1.5rem; }
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: rgba(11,22,41,0.98);
+      padding: 1.5rem;
+      gap: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: block; }
+    .nav-cta { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-stats { gap: 2rem; }
+    section { padding: 4rem 1.5rem; }
+    .clients-layout { grid-template-columns: 1fr; gap: 3rem; }
+    footer { padding: 1.5rem; text-align: center; justify-content: center; }
+  }
+
+  @media (max-width: 768px) {
+    #disclaimer { padding: 2rem 1.5rem; }
+    #refund-policy { padding: 2rem 1.5rem; }
+  }
+
+
+  /* ── AIC ADDITIONS ── */
+  .section-alt { background: var(--navy-mid); }
+  .section-dark { background: #111E33; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 4rem; }
+  @media(max-width:900px){ .container { padding: 0 1.5rem; } }
+  .section { padding: clamp(64px,10vw,112px) 4rem; }
+  @media(max-width:900px){ .section { padding: 64px 1.5rem; } }
+
+  /* Typography */
+  .section-tag { font-size:.72rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; display:block; }
+  .section-headline { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:400; line-height:1.15; color:var(--cream); margin-bottom:1.25rem; }
+  .section-headline em { color:var(--gold); font-style:italic; }
+  .section-body-text { font-size:1rem; color:var(--text-muted); line-height:1.8; max-width:640px; }
+
+  /* Scroll reveal */
+  .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+  .js-loaded .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* Buttons */
+  .btn-primary { font-size:.78rem; letter-spacing:.15em; text-transform:uppercase; color:var(--navy); background:var(--gold); padding:1rem 2.5rem; text-decoration:none; display:inline-flex; align-items:center; font-weight:500; transition:background .2s,transform .15s; min-height:44px; cursor:pointer; border:none; font-family:'DM Sans',sans-serif; }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-1px); }
+  .btn-ghost { font-size:.78rem; letter-spacing:.15em; text-transform:uppercase; color:var(--cream); border:1px solid rgba(245,240,232,.25); padding:1rem 2.5rem; text-decoration:none; display:inline-flex; align-items:center; font-weight:400; transition:border-color .2s,color .2s; min-height:44px; }
+  .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* Skip link */
+  .skip-link { position:absolute; top:-100%; left:1rem; z-index:9999; background:var(--gold); color:var(--navy); padding:.75rem 1.5rem; font-size:.875rem; font-weight:500; text-decoration:none; border-radius:0 0 4px 4px; transition:top .2s; }
+  .skip-link:focus { top:0; }
+  :focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; border-radius:2px; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+  /* Nav toggle open */
+  @media(max-width:860px){
+    .nav-toggle { display:flex; }
+    .nav-links { display:none; }
+    .nav-cta.desktop { display:none; }
+    .nav-links.open { display:flex!important; flex-direction:column; position:fixed; top:72px; left:0; right:0; background:rgba(11,22,41,.99); border-bottom:1px solid var(--border); padding:1.5rem; z-index:99; gap:0; }
+    .nav-links.open li { border-bottom:1px solid var(--border); }
+    .nav-links.open a { padding:1rem 0; font-size:.9rem; min-height:44px; display:flex; align-items:center; }
+  }
+
+  /* ── HERO ── */
+  .hero { position:relative; min-height:100vh; display:flex; align-items:center; padding:8rem 4rem 5rem; overflow:hidden; }
+  @media(max-width:900px){ .hero { padding:7rem 1.5rem 4rem; } }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 70% 80% at 75% 50%, rgba(201,168,76,.07), transparent 70%), radial-gradient(ellipse 50% 60% at 20% 80%, rgba(201,168,76,.04), transparent 60%); pointer-events:none; }
+  .hero-grid { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; max-width:1140px; margin:0 auto; width:100%; }
+  @media(max-width:900px){ .hero-grid { grid-template-columns:1fr; gap:48px; } }
+  .hero-eyebrow { font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; display:flex; align-items:center; gap:12px; }
+  .hero-eyebrow::before { content:''; display:block; width:32px; height:1px; background:var(--gold); }
+  .hero-h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.8rem,5.5vw,4.4rem); font-weight:400; line-height:1.08; color:var(--cream); margin-bottom:1.5rem; }
+  .hero-h1 em { color:var(--gold); font-style:italic; display:block; }
+  .hero-sub { font-size:1.05rem; color:var(--text-muted); max-width:480px; margin-bottom:2.5rem; line-height:1.8; }
+  .hero-actions { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:3rem; }
+  .hero-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+  .hero-stat { background:rgba(11,22,41,.7); padding:1.5rem; backdrop-filter:blur(8px); }
+  .hero-stat-num { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:400; color:var(--gold); line-height:1; margin-bottom:6px; }
+  .hero-stat-label { font-size:.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.1em; line-height:1.4; }
+  .hero-card { background:var(--navy-mid); border:1px solid var(--border); padding:2.5rem; }
+  .hero-card-eyebrow { font-size:.68rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; display:flex; align-items:center; gap:8px; }
+  .hero-card-eyebrow::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gold); animation:pulse 2s infinite; flex-shrink:0; }
+  .hero-card-title { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:var(--cream); margin-bottom:.75rem; }
+  .hero-card-body { font-size:.9rem; color:var(--text-muted); line-height:1.75; margin-bottom:1.5rem; }
+  .hero-card-phases { list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:1.5rem; }
+  .hero-card-phases li { font-size:.875rem; color:var(--text-muted); display:flex; gap:10px; align-items:flex-start; }
+  .hero-card-phases li::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--gold); flex-shrink:0; margin-top:6px; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* ── STRIP ── */
+  .strip { background:var(--navy-mid); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .strip-inner { max-width:1140px; margin:0 auto; padding:0 4rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+  @media(max-width:900px){ .strip-inner { padding:0 1.5rem; } }
+  @media(max-width:700px){ .strip-inner { grid-template-columns:1fr; } }
+  .strip-item { background:var(--navy-mid); padding:2.5rem 2.5rem; }
+  .strip-label { font-size:.68rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:.75rem; display:block; }
+  .strip-text { font-size:.9rem; color:var(--text-muted); line-height:1.75; }
+
+  /* ── PILLARS ── */
+  .pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:3.5rem; }
+  @media(max-width:700px){ .pillars { grid-template-columns:1fr; } }
+  .pillar { background:var(--navy-mid); padding:2.5rem; transition:background .2s; }
+  .pillar:hover { background:#1A2A42; }
+  .pillar-num { font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:rgba(201,168,76,.2); line-height:1; margin-bottom:1.25rem; }
+  .pillar-title { font-size:1rem; font-weight:500; color:var(--cream); margin-bottom:.75rem; }
+  .pillar-text { font-size:.875rem; color:var(--text-muted); line-height:1.75; }
+
+  /* ── WHO GRID ── */
+  .who-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:3rem; }
+  @media(max-width:900px){ .who-grid { grid-template-columns:1fr 1fr; } }
+  @media(max-width:560px){ .who-grid { grid-template-columns:1fr; } }
+  .who-card { border-left:3px solid var(--gold); padding:2rem; background:#111E33; transition:transform .2s; }
+  .who-card:hover { transform:translateY(-4px); }
+  .who-icon { font-size:1.6rem; margin-bottom:1rem; }
+  .who-title { font-size:.95rem; font-weight:500; color:var(--cream); margin-bottom:.6rem; }
+  .who-text { font-size:.875rem; color:var(--text-muted); line-height:1.7; }
+
+  /* ── QUOTE BAR ── */
+  .quote-bar { background:var(--gold); padding:4rem; }
+  @media(max-width:900px){ .quote-bar { padding:3rem 1.5rem; } }
+  .quote-bar blockquote { font-family:'Cormorant Garamond',serif; font-size:clamp(1.4rem,2.5vw,1.9rem); font-weight:400; font-style:italic; color:var(--navy); text-align:center; max-width:800px; margin:0 auto; line-height:1.45; }
+  .quote-bar cite { display:block; text-align:center; margin-top:1.25rem; font-style:normal; font-size:.75rem; color:rgba(11,22,41,.7); letter-spacing:.12em; text-transform:uppercase; }
+
+  /* ── FOUNDER ── */
+  .founder-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  @media(max-width:900px){ .founder-grid { grid-template-columns:1fr; gap:40px; } }
+  .founder-photo { background:#111E33; border:2px solid var(--border); aspect-ratio:3/4; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+  .founder-photo-initials { font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:300; color:rgba(201,168,76,.2); }
+  .founder-photo-tag { position:absolute; bottom:0; left:0; right:0; background:var(--gold); color:var(--navy); padding:.75rem 1rem; font-size:.7rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; text-align:center; }
+  .founder-body h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3rem); font-weight:400; color:var(--cream); margin-bottom:1.5rem; }
+  .founder-body p { font-size:.95rem; color:var(--text-muted); line-height:1.8; margin-bottom:1rem; }
+  .founder-pullquote { border-left:3px solid var(--gold); padding:1.25rem 1.5rem; background:rgba(201,168,76,.05); margin:1.5rem 0; }
+  .founder-pullquote p { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; color:var(--gold-light); margin:0; }
+  .cred-list { display:flex; flex-direction:column; gap:10px; margin-top:1.75rem; }
+  .cred { background:#111E33; border-left:3px solid var(--gold); padding:1rem 1.25rem; }
+  .cred-label { font-size:.65rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:3px; }
+  .cred-value { font-size:.875rem; color:var(--text-muted); }
+
+  /* ── ACCESS METHOD ── */
+  .method-grid { display:grid; grid-template-columns:1fr 1.8fr; gap:72px; align-items:start; }
+  @media(max-width:900px){ .method-grid { grid-template-columns:1fr; gap:40px; } }
+  .method-big-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3.5rem,7vw,5.5rem); font-weight:400; line-height:.95; color:var(--cream); }
+  .method-big-title em { color:var(--gold); font-style:italic; display:block; }
+  .phases { display:flex; flex-direction:column; gap:1px; background:var(--border); }
+  .phase { display:grid; grid-template-columns:72px 1fr; background:var(--navy-mid); transition:background .2s; }
+  .phase:hover { background:rgba(201,168,76,.06); }
+  .phase-letter { display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:400; color:var(--gold); opacity:.35; border-right:1px solid var(--border); padding:24px 0; transition:opacity .2s; }
+  .phase:hover .phase-letter { opacity:1; }
+  .phase-body { padding:1.5rem 1.75rem; }
+  .phase-num { font-size:.65rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:rgba(201,168,76,.55); margin-bottom:4px; }
+  .phase-name { font-size:1rem; font-weight:500; color:var(--cream); margin-bottom:5px; }
+  .phase-desc { font-size:.85rem; color:var(--text-muted); line-height:1.65; }
+
+  /* ── OFFERS ── */
+  .offers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:3rem; }
+  @media(max-width:900px){ .offers-grid { grid-template-columns:1fr; } }
+  .offer-card { background:var(--navy-mid); border:1px solid var(--border); display:flex; flex-direction:column; transition:transform .2s, border-color .2s; }
+  .offer-card:hover { transform:translateY(-5px); border-color:rgba(201,168,76,.5); }
+  .offer-card.featured { border-color:var(--gold); position:relative; }
+  .offer-badge { position:absolute; top:-1px; right:1.5rem; background:var(--gold); color:var(--navy); font-size:.65rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:4px 12px; }
+  .offer-header { background:#111E33; padding:1.75rem 2rem; }
+  .offer-num { font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:rgba(201,168,76,.55); margin-bottom:.5rem; display:block; }
+  .offer-name { font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:400; color:var(--cream); margin-bottom:.4rem; }
+  .offer-tagline { font-size:.875rem; color:var(--text-muted); }
+  .offer-body { padding:1.75rem 2rem; flex:1; display:flex; flex-direction:column; gap:1.25rem; }
+  .offer-price { display:flex; align-items:baseline; gap:8px; }
+  .offer-price-amount { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:400; color:var(--gold); }
+  .offer-price-note { font-size:.82rem; color:var(--text-muted); }
+  .offer-tags { display:flex; gap:8px; flex-wrap:wrap; }
+  .offer-tag { font-size:.68rem; font-weight:600; padding:4px 10px; background:rgba(201,168,76,.1); color:var(--gold); border:1px solid rgba(201,168,76,.2); letter-spacing:.08em; }
+  .offer-includes h4 { font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:.75rem; }
+  .offer-includes ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .offer-includes li { font-size:.875rem; color:var(--text-muted); display:flex; gap:10px; align-items:flex-start; line-height:1.5; }
+  .offer-includes li::before { content:'✓'; color:var(--gold); font-weight:700; flex-shrink:0; }
+  .offer-ideal { font-size:.8rem; color:rgba(184,200,216,.55); font-style:italic; }
+  .offer-footer { padding:0 2rem 1.75rem; }
+  .offer-footer .btn-ghost, .offer-footer .btn-primary { width:100%; justify-content:center; }
+
+  /* ── PROCESS ── */
+  .process-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--border); margin-top:3rem; }
+  @media(max-width:900px){ .process-steps { grid-template-columns:1fr 1fr; } }
+  @media(max-width:500px){ .process-steps { grid-template-columns:1fr; } }
+  .process-step { background:var(--navy-mid); padding:2rem 1.5rem; text-align:center; }
+  .process-step.hl { background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.2); }
+  .step-num { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:400; color:var(--gold); margin-bottom:.75rem; }
+  .step-label { font-size:.82rem; font-weight:500; color:var(--cream); margin-bottom:.4rem; }
+  .step-sub { font-size:.75rem; color:var(--text-muted); line-height:1.5; }
+
+  /* ── GOVERNMENT ── */
+  .gov-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+  @media(max-width:900px){ .gov-grid { grid-template-columns:1fr; gap:40px; } }
+  .cert-list { display:flex; flex-direction:column; gap:12px; margin-top:1.5rem; }
+  .cert { display:flex; gap:18px; align-items:flex-start; padding:1.25rem 1.5rem; background:rgba(201,168,76,.04); border-left:3px solid var(--gold); transition:background .2s; }
+  .cert:hover { background:rgba(201,168,76,.08); }
+  .cert-badge { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:400; color:var(--gold); min-width:70px; }
+  .cert-name { font-size:.875rem; font-weight:500; color:var(--cream); margin-bottom:3px; }
+  .cert-desc { font-size:.8rem; color:var(--text-muted); line-height:1.55; }
+  .naics-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:1.5rem; }
+  @media(max-width:500px){ .naics-grid { grid-template-columns:1fr; } }
+  .naics-item { background:rgba(201,168,76,.04); border:1px solid var(--border); padding:1rem 1.25rem; }
+  .naics-code { font-size:.75rem; font-weight:700; color:var(--gold); margin-bottom:3px; }
+  .naics-desc { font-size:.78rem; color:var(--text-muted); line-height:1.45; }
+  .state-badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:1.25rem; }
+  .state-badge { font-size:.72rem; font-weight:700; padding:5px 12px; background:rgba(201,168,76,.08); color:var(--gold); border:1px solid rgba(201,168,76,.2); letter-spacing:.08em; }
+  .gov-box { padding:1.5rem; background:rgba(201,168,76,.05); border:1px solid rgba(201,168,76,.18); margin-top:1.5rem; }
+  .gov-box h4 { font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:.75rem; }
+  .gov-box ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .gov-box li { font-size:.85rem; color:var(--text-muted); display:flex; gap:10px; align-items:flex-start; line-height:1.5; }
+  .gov-box li::before { content:'✓'; color:var(--gold); font-weight:700; flex-shrink:0; }
+  .sam-live { display:inline-flex; align-items:center; gap:7px; font-size:.72rem; color:var(--text-muted); }
+  .sam-dot { width:7px; height:7px; border-radius:50%; background:var(--gold); animation:pulse 2s infinite; flex-shrink:0; }
+
+  /* ── CTA ── */
+  .cta-section { background:var(--navy-mid); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:6rem 4rem; text-align:center; }
+  @media(max-width:900px){ .cta-section { padding:4rem 1.5rem; } }
+  .cta-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.2rem); font-weight:400; color:var(--cream); max-width:680px; margin:1rem auto 1.25rem; }
+  .cta-title em { color:var(--gold); font-style:italic; }
+  .cta-sub { font-size:1rem; color:var(--text-muted); max-width:520px; margin:0 auto 2.5rem; }
+  .cta-buttons { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  /* ── FOOTER ── */
+  footer { background:var(--navy-mid); border-top:1px solid var(--border); padding:4rem 4rem 2rem; }
+  @media(max-width:900px){ footer { padding:3rem 1.5rem 1.5rem; } }
+  .footer-grid { max-width:1140px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1.5fr; gap:48px; margin-bottom:3rem; }
+  @media(max-width:900px){ .footer-grid { grid-template-columns:1fr 1fr; gap:32px; } }
+  @media(max-width:500px){ .footer-grid { grid-template-columns:1fr; } }
+  .footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:500; color:var(--gold); letter-spacing:.1em; margin-bottom:.75rem; }
+  .footer-logo span { color:var(--cream); font-weight:300; font-size:.9rem; }
+  .footer-tagline { font-size:.875rem; color:var(--text-muted); line-height:1.7; max-width:260px; }
+  .footer-col-title { font-size:.68rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-links a { font-size:.875rem; color:var(--text-muted); text-decoration:none; transition:color .2s; min-height:44px; display:inline-flex; align-items:center; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-bottom { max-width:1140px; margin:0 auto; border-top:1px solid var(--border); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-bottom p, .footer-bottom a { font-size:.75rem; color:rgba(184,200,216,.35); text-decoration:none; }
+  .footer-bottom a:hover { color:var(--text-muted); }
+
+  /* ── LEGAL ── */
+  .legal-section { padding:4rem; max-width:1140px; margin:0 auto; }
+  @media(max-width:900px){ .legal-section { padding:3rem 1.5rem; } }
+  .legal-section h2 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:400; color:var(--gold); margin-bottom:1rem; }
+  .legal-section p { font-size:.82rem; color:var(--text-muted); line-height:1.8; margin-bottom:.75rem; }
+
+
+  
+
+  /* ── SCROLL REVEAL - FIXED ── */
+  .js-loaded .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1);
+  }
+  .js-loaded .reveal.visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  /* ── FINAL OVERRIDES ── */
+  body > nav { padding: 0 4rem !important; height: 64px !important; min-height: 64px !important; max-height: 64px !important; z-index: 200 !important; }
+  @media(max-width:900px) { body > nav { padding: 0 1.5rem !important; } }
+  .nav-links.open { display: flex !important; flex-direction: column !important; position: fixed !important; top: 64px !important; left: 0 !important; right: 0 !important; background: rgba(11,22,41,0.99) !important; border-bottom: 1px solid var(--border) !important; padding: 1rem 1.5rem 1.5rem !important; z-index: 199 !important; gap: 0 !important; }
+  .nav-links.open li { border-bottom: 1px solid var(--border) !important; }
+  .nav-links.open a { padding: 0.875rem 0 !important; font-size: 0.875rem !important; min-height: 44px !important; display: flex !important; align-items: center !important; }
+  .reveal { opacity: 0 !important; transform: translateY(22px) !important; transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1) !important; }
+  .reveal.visible { opacity: 1 !important; transform: translateY(0) !important; }
+  @media(prefers-reduced-motion:reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<nav aria-label="Main navigation" role="navigation">
+  <a href="index.html" class="nav-logo" aria-label="Access Infrastructure Consulting — home">
+    AIC <span>/ Access Infrastructure</span>
+  </a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu" type="button">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+  <ul class="nav-links" id="nav-menu" role="list">
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#method">The Method</a></li>
+    <li><a href="index.html#founder">About</a></li>
+    <li><a href="index.html#government">Government</a></li>
+    <li><a href="index.html#process">Process</a></li>
+    <li><a href="podcast.html">Podcast</a></li>
+  </ul>
+  <a href="get-started.html" class="nav-cta desktop" aria-label="Apply to work with AIC">Apply to Work with AIC</a>
+</nav>
+<div role="status" aria-live="polite" aria-atomic="true" class="sr-only" id="nav-status"></div>
+
+<main id="main-content">
+
+  <!-- HEADER -->
+  <section class="hero" style="min-height:40vh;padding:7rem 4rem 4rem" aria-labelledby="svc-h1">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div style="position:relative;z-index:1;max-width:1140px;margin:0 auto;width:100%">
+      <p class="hero-eyebrow">Access Infrastructure Consulting</p>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:400;line-height:1.1;color:var(--cream);margin-bottom:1.25rem" id="svc-h1">
+        Services &amp; Offer Detail
+      </h1>
+      <p style="font-size:1.05rem;color:var(--text-muted);max-width:560px;line-height:1.8">Three offers. One methodology. Every engagement is grounded in the ACCESS Method. The offer you choose determines how deep we go.</p>
+    </div>
+  </section>
+
+  <!-- THE AUDIT -->
+  <section class="section" id="the-audit" aria-labelledby="audit-h2">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:72px;align-items:start">
+        <div>
+          <span class="section-tag">Offer 01</span>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:400;line-height:1;color:var(--cream);margin-bottom:.75rem" id="audit-h2">The Audit</h2>
+          <p style="font-size:.95rem;color:var(--text-muted);font-style:italic;margin-bottom:1.5rem">Find the break. Deliver the roadmap.</p>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:1rem">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:400;color:var(--gold)">$2,500</span>
+            <span style="font-size:.85rem;color:var(--text-muted)">flat rate &middot; paid upfront</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem">
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2);letter-spacing:.08em">2 Weeks</span>
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2);letter-spacing:.08em">1 Per Month Max</span>
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2);letter-spacing:.08em">Phases A, C, C</span>
+          </div>
+          <a href="get-started.html" class="btn-primary" style="display:inline-flex">Apply for The Audit</a>
+        </div>
+        <div>
+          <p style="font-size:.95rem;color:var(--text-muted);line-height:1.8;margin-bottom:2rem">A focused two-week engagement where you go deep into a client's existing program, service, or operation — identify exactly what is broken and why — and deliver a clear written roadmap for how to fix it. This is a diagnostic and strategic planning offer, not implementation. The client walks away knowing precisely what the problem is and what to do next.</p>
+
+          <h3 style="font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">How It Works</h3>
+          <div style="display:flex;flex-direction:column;gap:1px;background:var(--border);margin-bottom:2rem">
+            <div style="display:grid;grid-template-columns:120px 1fr;background:var(--navy-mid)">
+              <div style="padding:1.25rem 1.25rem;border-right:1px solid var(--border);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">Week 1</div>
+              <div style="padding:1.25rem 1.5rem"><p style="font-size:.82rem;font-weight:500;color:var(--cream);margin-bottom:.25rem">Discovery and Assessment</p><p style="font-size:.8rem;color:var(--text-muted);line-height:1.6">Client completes a detailed intake document. One 60-minute deep-dive call. You review all relevant materials — program docs, workflows, org structure, past attempts. Identify patterns and root causes.</p></div>
+            </div>
+            <div style="display:grid;grid-template-columns:120px 1fr;background:var(--navy-mid)">
+              <div style="padding:1.25rem 1.25rem;border-right:1px solid var(--border);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">Week 2</div>
+              <div style="padding:1.25rem 1.5rem"><p style="font-size:.82rem;font-weight:500;color:var(--cream);margin-bottom:.25rem">Analysis and Roadmap Build</p><p style="font-size:.8rem;color:var(--text-muted);line-height:1.6">Build the written audit report and action roadmap. One 30-minute review call to walk the client through findings. Final documents delivered by end of week 2.</p></div>
+            </div>
+          </div>
+
+          <h3 style="font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">What You Receive</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:2rem">
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Formal written audit report with root cause analysis</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Barrier inventory — what stands between your community and access</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Findings ranked by priority and impact</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Separate action roadmap — Critical, High, Foundation tiers</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>2 live calls — one 60-min discovery, one 30-min review</li>
+          </ul>
+
+          <div style="background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.18);padding:1.25rem 1.5rem">
+            <p style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem">Ideal For</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Nonprofit, social enterprise, or government-adjacent org with an underperforming program</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Founder who launched something but can't figure out why it is not gaining traction</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Organization preparing to apply for a grant or contract who needs program clarity first</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Decision maker ready to invest in clarity before spending more on execution</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE BUILD -->
+  <section class="section section-alt" id="the-build" aria-labelledby="build-h2">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:72px;align-items:start">
+        <div>
+          <span class="section-tag">Offer 02</span>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:400;line-height:1;color:var(--cream);margin-bottom:.75rem" id="build-h2">The Build</h2>
+          <p style="font-size:.95rem;color:var(--text-muted);font-style:italic;margin-bottom:1.5rem">Architect and build the fix.</p>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:1rem">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:400;color:var(--gold)">$5K–$7.5K</span>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem">50% deposit · 50% on completion</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem">
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2)">60–90 Days</span>
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2)">1 Active at a Time</span>
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2)">All 6 Phases</span>
+          </div>
+          <div style="background:#111E33;border:1px solid var(--border);padding:1.25rem;margin-bottom:1.5rem">
+            <p style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem">Pricing Tiers</p>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:8px"><span style="font-size:.82rem;color:var(--text-muted)">Standard — single program or service</span><span style="font-size:.85rem;font-weight:500;color:var(--gold)">$5,000</span></div>
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:8px"><span style="font-size:.82rem;color:var(--text-muted)">Multi-component — program + systems</span><span style="font-size:.85rem;font-weight:500;color:var(--gold)">$6,500</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="font-size:.82rem;color:var(--text-muted)">Full infrastructure — program, systems, rollout</span><span style="font-size:.85rem;font-weight:500;color:var(--gold)">$7,500</span></div>
+            </div>
+          </div>
+          <a href="get-started.html" class="btn-primary" style="display:inline-flex">Apply for The Build</a>
+        </div>
+        <div>
+          <p style="font-size:.95rem;color:var(--text-muted);line-height:1.8;margin-bottom:2rem">A 60 to 90 day working engagement where you don't just identify the problem — you help build the solution. You serve as the lead architect and strategic partner, designing and developing the program, service, system, or operational structure the client needs. This is the highest-touch, highest-impact offer. Delivered in structured sprints aligned to the AIC power window.</p>
+
+          <h3 style="font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Phase-by-Phase</h3>
+          <div style="display:flex;flex-direction:column;gap:1px;background:var(--border);margin-bottom:2rem">
+            <div style="display:grid;grid-template-columns:120px 1fr;background:var(--navy-mid)">
+              <div style="padding:1.25rem;border-right:1px solid var(--border);font-size:.72rem;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase">Days 1–14</div>
+              <div style="padding:1.25rem 1.5rem"><p style="font-size:.82rem;font-weight:500;color:var(--cream);margin-bottom:.25rem">Foundation &amp; Alignment</p><p style="font-size:.8rem;color:var(--text-muted);line-height:1.6">Deep intake, stakeholder mapping, goal alignment. Build plan, timeline, and deliverable milestones established. Client approves scope before build begins.</p></div>
+            </div>
+            <div style="display:grid;grid-template-columns:120px 1fr;background:var(--navy-mid)">
+              <div style="padding:1.25rem;border-right:1px solid var(--border);font-size:.72rem;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase">Days 15–45</div>
+              <div style="padding:1.25rem 1.5rem"><p style="font-size:.82rem;font-weight:500;color:var(--cream);margin-bottom:.25rem">Build Sprints</p><p style="font-size:.8rem;color:var(--text-muted);line-height:1.6">Active build phase. Bi-weekly working calls. Program structure, service design, systems, and processes developed. Client provides feedback. Work happens in the power window only.</p></div>
+            </div>
+            <div style="display:grid;grid-template-columns:120px 1fr;background:var(--navy-mid)">
+              <div style="padding:1.25rem;border-right:1px solid var(--border);font-size:.72rem;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase">Days 46–75</div>
+              <div style="padding:1.25rem 1.5rem"><p style="font-size:.82rem;font-weight:500;color:var(--cream);margin-bottom:.25rem">Refinement &amp; Testing</p><p style="font-size:.8rem;color:var(--text-muted);line-height:1.6">Review and stress-test what has been built. Identify gaps. Refine based on real-world conditions. Prepare implementation documentation.</p></div>
+            </div>
+            <div style="display:grid;grid-template-columns:120px 1fr;background:var(--navy-mid)">
+              <div style="padding:1.25rem;border-right:1px solid var(--border);font-size:.72rem;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase">Days 76–90</div>
+              <div style="padding:1.25rem 1.5rem"><p style="font-size:.82rem;font-weight:500;color:var(--cream);margin-bottom:.25rem">Handoff &amp; Close</p><p style="font-size:.8rem;color:var(--text-muted);line-height:1.6">Final deliverables packaged and transferred. Closeout call. Client has everything they need to implement independently or continue with a retainer.</p></div>
+            </div>
+          </div>
+
+          <h3 style="font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">What You Receive</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:2rem">
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Fully developed program, service, or operational infrastructure</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Written documentation — processes, workflows, and implementation guide</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Barrier and cost-of-entry analysis built into the design</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Bi-weekly working calls throughout the engagement</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Final closeout call and complete handoff package</li>
+          </ul>
+
+          <div style="background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.18);padding:1.25rem 1.5rem">
+            <p style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem">Ideal For</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Organization or founder that completed an Audit and is ready to implement</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Social enterprise or nonprofit launching a new program who needs it built right from the start</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Government contractor needing program infrastructure to fulfill a contract</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Founder who has the vision but needs the architecture — someone to build what is in their head</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE RETAINER -->
+  <section class="section" id="the-retainer" aria-labelledby="retainer-h2">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:72px;align-items:start">
+        <div>
+          <span class="section-tag">Offer 03</span>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:400;line-height:1;color:var(--cream);margin-bottom:.75rem" id="retainer-h2">The Retainer</h2>
+          <p style="font-size:.95rem;color:var(--text-muted);font-style:italic;margin-bottom:1.5rem">Your ongoing strategic thinking partner.</p>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:1rem">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:400;color:var(--gold)">$1,500</span>
+            <span style="font-size:.85rem;color:var(--text-muted)">/month</span>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem">3-month minimum &middot; 3 clients max</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem">
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2)">Ongoing</span>
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2)">3 Clients Max</span>
+            <span style="font-size:.68rem;font-weight:600;padding:5px 12px;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.2)">Phases S, S</span>
+          </div>
+          <a href="get-started.html" class="btn-primary" style="display:inline-flex">Apply for The Retainer</a>
+        </div>
+        <div>
+          <p style="font-size:.95rem;color:var(--text-muted);line-height:1.8;margin-bottom:2rem">Monthly access to Nyjele as a strategic thinking partner and problem-solving resource. This is not a build or execution offer — it is ongoing strategic support. You help clients navigate decisions, solve problems as they arise, stay on track, and think through what is next. Designed for clients who have already done the foundational work and need a sharp outside perspective to keep moving.</p>
+
+          <h3 style="font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">What Is Included Each Month</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:2rem">
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>2 scheduled 45-minute strategy calls — in the AIC power window only</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Async email support — questions, decisions, and quick problem solving (48-hour response)</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Monthly written summary — progress, priorities, and next steps</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Monthly ACCESS Method pulse check</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">✓</span>Priority access for urgent issues during the power window</li>
+          </ul>
+
+          <h3 style="font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Retainer Rules</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:2rem">
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">—</span>3-month minimum commitment — billed monthly in advance on the 1st</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">—</span>Calls must be scheduled at least 5 business days in advance</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">—</span>Unused calls do not roll over — they reset each month</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">—</span>30 days written notice required to cancel after minimum term</li>
+            <li style="display:flex;gap:10px;font-size:.875rem;color:var(--text-muted)"><span style="color:var(--gold);font-weight:700;flex-shrink:0">—</span>No calls or responses during AIC Week 4 — that window is protected</li>
+          </ul>
+
+          <div style="background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.18);padding:1.25rem 1.5rem">
+            <p style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem">Ideal For</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Client who completed a Build and wants to maintain momentum with ongoing support</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Established org or social enterprise leader who needs a consistent outside thinking partner</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Government contractor managing an active program who needs ongoing strategic support</li>
+              <li style="font-size:.85rem;color:var(--text-muted);display:flex;gap:10px"><span style="color:var(--gold);flex-shrink:0">&rarr;</span>Founder past the startup phase who needs someone in their corner long term</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="container">
+      <span class="section-tag">Ready to Begin</span>
+      <h2 class="cta-title">Apply to work with AIC.<br><em>We make it simple.</em></h2>
+      <p class="cta-sub">Fill out the 6-question application. We review it personally within 3 to 5 business days. If it's a strong fit, we book a 15-minute call.</p>
+      <div class="cta-buttons">
+        <a href="get-started.html" class="btn-primary">Apply to Work with AIC</a>
+        <a href="index.html" class="btn-ghost">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer role="contentinfo" aria-label="Site footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-logo">AIC <span>/ Access Infrastructure Consulting</span></p>
+      <p class="footer-tagline">We build what is broken into what works. For the people it was always supposed to serve.</p>
+      <div class="sam-live" style="margin-top:1rem">
+        <span class="sam-dot" aria-hidden="true"></span>
+        SAM.gov Active &middot; 10 State Registrations
+      </div>
+    </div>
+    <nav aria-label="Footer services">
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-links" role="list">
+        <li><a href="index.html#services">The Audit — $2,500</a></li>
+        <li><a href="index.html#services">The Build — $5K–$7.5K</a></li>
+        <li><a href="index.html#services">The Retainer — $1,500/mo</a></li>
+        <li><a href="services.html">Full Services</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Footer company">
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links" role="list">
+        <li><a href="index.html#method">The ACCESS Method</a></li>
+        <li><a href="index.html#founder">About Nyjele</a></li>
+        <li><a href="index.html#government">Government Contracting</a></li>
+        <li><a href="podcast.html">The Access Point Podcast</a></li>
+        <li><a href="get-started.html">Apply to Work with AIC</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-col-title">Contact</p>
+      <ul class="footer-links" role="list">
+        <li><a href="mailto:hello@accessinfrastructureconsulting.com">hello@accessinfrastructureconsulting.com</a></li>
+        <li><a href="https://linkedin.com/in/nyjelefletcher" target="_blank" rel="noopener noreferrer">LinkedIn — Nyjele Fletcher</a></li>
+        <li><a href="get-started.html" class="btn-primary" style="margin-top:12px;display:inline-flex">Apply to Work with AIC</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Access Infrastructure Consulting, LLC. All rights reserved. Tucson, Arizona.</p>
+    <p><a href="index.html#disclaimer">Disclaimer</a> &middot; <a href="index.html#refund-policy">Refund Policy</a></p>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('nav-menu');
+  const status = document.getElementById('nav-status');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      menu.classList.toggle('open');
+      if (status) status.textContent = open ? 'Navigation closed' : 'Navigation open';
+    });
+    document.addEventListener('click', e => {
+      if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+        toggle.setAttribute('aria-expanded','false');
+        menu.classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        toggle.setAttribute('aria-expanded','false');
+        menu.classList.remove('open');
+        toggle.focus();
+      }
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    document.body.classList.add('js-loaded');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 70); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+</script>
+</body>
+</html>
